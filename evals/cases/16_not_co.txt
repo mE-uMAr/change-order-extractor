@@ -1,0 +1,9 @@
+INVOICE 20931
+Bill to: Granite Peak Construction
+Project: Mill Street Lofts
+Invoice date: 05/30/2025
+
+Ready-mix concrete, 4000 psi, 36 yd      $5,868.00
+Delivery                                   $310.00
+Amount due                               $6,178.00
+Net 30 days

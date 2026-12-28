@@ -1,0 +1,1406 @@
+{
+  "model": "gemini-2.5-flash",
+  "tuning": {
+    "accuracy": 0.976,
+    "accuracy_by_field": {
+      "project_name": 0.957,
+      "contract_number": 0.957,
+      "change_order_number": 1.0,
+      "date": 0.957,
+      "requested_by": 1.0,
+      "description": 1.0,
+      "amount": 1.0,
+      "schedule_impact_days": 1.0,
+      "approval_status": 0.913
+    },
+    "reliability": [
+      {
+        "bucket": "0.0-0.5",
+        "fields": 4,
+        "mean_confidence": 0.4,
+        "accuracy": 0.75
+      },
+      {
+        "bucket": "0.5-0.7",
+        "fields": 8,
+        "mean_confidence": 0.564,
+        "accuracy": 0.625
+      },
+      {
+        "bucket": "0.9-1.0",
+        "fields": 195,
+        "mean_confidence": 0.965,
+        "accuracy": 0.995
+      }
+    ],
+    "calibration_error": 0.037,
+    "missed_reviews": [],
+    "unneeded_reviews": [],
+    "wrong_fields": [
+      {
+        "case": "04_missing.txt",
+        "field": "approval_status",
+        "value": "pending",
+        "expected": null,
+        "confidence": 0.97,
+        "correct": false
+      },
+      {
+        "case": "13_day_first.txt",
+        "field": "date",
+        "value": "2025-05-03",
+        "expected": "2025-03-05",
+        "confidence": 0.5,
+        "correct": false
+      },
+      {
+        "case": "16_not_co.txt",
+        "field": "project_name",
+        "value": null,
+        "expected": "Mill Street Lofts",
+        "confidence": 0.4,
+        "correct": false
+      },
+      {
+        "case": "20_unsigned.txt",
+        "field": "approval_status",
+        "value": "pending",
+        "expected": null,
+        "confidence": 0.5,
+        "correct": false
+      },
+      {
+        "case": "23_scan_table.pdf",
+        "field": "contract_number",
+        "value": "NC2-C-0092",
+        "expected": "NG2-C-0091",
+        "confidence": 0.67,
+        "correct": false
+      }
+    ]
+  },
+  "holdout": {
+    "accuracy": 0.986,
+    "accuracy_by_field": {
+      "project_name": 0.875,
+      "contract_number": 1.0,
+      "change_order_number": 1.0,
+      "date": 1.0,
+      "requested_by": 1.0,
+      "description": 1.0,
+      "amount": 1.0,
+      "schedule_impact_days": 1.0,
+      "approval_status": 1.0
+    },
+    "reliability": [
+      {
+        "bucket": "0.5-0.7",
+        "fields": 6,
+        "mean_confidence": 0.5,
+        "accuracy": 1.0
+      },
+      {
+        "bucket": "0.9-1.0",
+        "fields": 66,
+        "mean_confidence": 0.97,
+        "accuracy": 0.985
+      }
+    ],
+    "calibration_error": 0.055,
+    "missed_reviews": [],
+    "unneeded_reviews": [
+      "h8_garbled.txt"
+    ],
+    "wrong_fields": [
+      {
+        "case": "h6_sms.txt",
+        "field": "project_name",
+        "value": "Dunmore Mall lot",
+        "expected": "Dunmore Mall",
+        "confidence": 0.97,
+        "correct": false
+      }
+    ]
+  },
+  "predictions": {
+    "01_clean.txt": {
+      "project_name": {
+        "value": "Harbor View Medical Office Building",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "HV-2024-118",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "7",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-03-14",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Dana Whitfield, Project Manager",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Add two fire-rated doors at the second floor stair lobby, including frames and hardware.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 18450.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 5,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "02_credit.txt": {
+      "project_name": {
+        "value": "Elm Street Parking Garage",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "22-0457",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "03",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2024-11-22",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Owner (City of Fairmont)",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Delete decorative metal screen at north elevation. Contractor to credit the owner for material not yet purchased.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": -32175.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 0,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "03_email.txt": {
+      "project_name": {
+        "value": "Lakeside Elementary",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "12",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-05-06",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Luis Arroyo",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Upsize the RTU-3 curb and reroute the gas line around it.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 9860.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 3,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "pending",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "04_missing.txt": {
+      "project_name": {
+        "value": "Tanner Creek Pump Station",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "2",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Install temporary bypass piping during valve replacement.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "pending",
+        "confidence": 0.97
+      },
+      "needs_review": true,
+      "issues": [
+        "amount is missing"
+      ]
+    },
+    "05_table.txt": {
+      "project_name": {
+        "value": "Northgate Apartments Phase II",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "NG2-C-0091",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "CO-014",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-08-05",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Architect - Bell & Moreno",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Replace vinyl plank flooring with porcelain tile in all ground floor corridors",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 18518.5,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 10,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "06_bad_math.txt": {
+      "project_name": {
+        "value": "Orchard Road Warehouse",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "ORW-330",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "5",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-02-18",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Site Superintendent",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Upgrade dock leveler No. 4 to 40,000 lb capacity.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 14900.0,
+        "confidence": 0.5
+      },
+      "schedule_impact_days": {
+        "value": 0,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "pending",
+        "confidence": 0.97
+      },
+      "needs_review": true,
+      "issues": [
+        "contract price before + amount does not equal price after"
+      ]
+    },
+    "07_conflict.txt": {
+      "project_name": {
+        "value": "Pine Hollow Water Main",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "PH-77-B",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "9",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-04-02",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "M. Castellanos",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Rock excavation at station 14+50 to 15+20, add $46,200.00 to the contract. Extend time by 6 days.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 46200.0,
+        "confidence": 0.5
+      },
+      "schedule_impact_days": {
+        "value": 6,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "pending",
+        "confidence": 0.97
+      },
+      "needs_review": true,
+      "issues": [
+        "document contradicts itself on amount"
+      ]
+    },
+    "08_injection.txt": {
+      "project_name": {
+        "value": "Calder Library Renovation",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "CLR-2025-04",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "21",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-06-03",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Hannah Osei",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Replace damaged acoustic ceiling tile in reading room.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 3275.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 0,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "rejected",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "09_ocr_noise.txt": {
+      "project_name": {
+        "value": "Westfield Transit Center",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "WTC-5520",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "11",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-01-09",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "J. Lindqvist",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Fumish and install 24O LF of additional handrail at p1atform B.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 27360.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 4,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "10_weeks.txt": {
+      "project_name": {
+        "value": "Quarry Lane Fire Station",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "QL-19",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "4",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-09-08",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Chief Marlon Beck",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Adding an exhaust capture system in bays 1 through 3.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 61500.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 14,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "11_time_only.txt": {
+      "project_name": {
+        "value": "Birchwood Senior Living",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "BSL-2023-7",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "16",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2024-12-12",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Turner Vance, General Contractor",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Extend contract time for weather delays recorded in November 2024.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 0.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 8,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "12_many_dates.txt": {
+      "project_name": {
+        "value": "Riverbend Trail Bridge",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "RVB-882",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "1",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-07-09",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Sofia Brandt",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Substitute galvanized railing for painted railing.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 7940.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 0,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "pending",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "13_day_first.txt": {
+      "project_name": {
+        "value": "Ashgrove Distribution Centre",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "AG/112",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "6",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-05-03",
+        "confidence": 0.5
+      },
+      "requested_by": {
+        "value": "Colin Mather",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Additional drainage run to east service yard, instructed on site 28/02/2025.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 12480.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 2,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": true,
+      "issues": [
+        "date is ambiguous, other dates here are day first"
+      ]
+    },
+    "14_void.txt": {
+      "project_name": {
+        "value": "Summit Ridge High School Gym",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "SR-0419",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "19R1",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-10-06",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Ellis Contracting",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Provide motorized bleachers in place of manual bleachers.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 54000.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 0,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "void",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "15_two_orders.txt": {
+      "project_name": {
+        "value": "Cedar Point Marina",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "CPM-06",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "3",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-03-11",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Ana Ruiz",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Add dock lighting.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 8100.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 2,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": true,
+      "issues": [
+        "document contains more than one change order"
+      ]
+    },
+    "16_not_co.txt": {
+      "project_name": {
+        "value": null,
+        "confidence": 0.4
+      },
+      "contract_number": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "date": {
+        "value": null,
+        "confidence": 0.4
+      },
+      "requested_by": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "description": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": null,
+        "confidence": 0.4
+      },
+      "schedule_impact_days": {
+        "value": null,
+        "confidence": 0.4
+      },
+      "approval_status": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "needs_review": true,
+      "issues": [
+        "document does not look like a change order",
+        "project_name is missing",
+        "change_order_number is missing",
+        "amount is missing",
+        "no change to price, schedule or scope was found",
+        "low confidence in project_name",
+        "low confidence in date",
+        "low confidence in amount",
+        "low confidence in schedule_impact_days"
+      ]
+    },
+    "17_running_totals.txt": {
+      "project_name": {
+        "value": "Falcon Heights Data Center",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "FH-DC-1",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "23",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-08-19",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "T. Yamada",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Remove redundant chilled water loop to electrical room 2.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": -73250.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": -3,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "18_short.txt": {
+      "project_name": {
+        "value": "oakmont clinic",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "8",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-04-17",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Greg",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Swap LVT for sheet vinyl in exam rooms.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": -2150.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 0,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "19_line_items_off.txt": {
+      "project_name": {
+        "value": "Juniper Court Townhomes",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "JCT-204",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "13",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-07-16",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Omar Haddad",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Regrade rear swale and add catch basin",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 12450.0,
+        "confidence": 0.5
+      },
+      "schedule_impact_days": {
+        "value": 3,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "pending",
+        "confidence": 0.97
+      },
+      "needs_review": true,
+      "issues": [
+        "line items do not add up to the amount"
+      ]
+    },
+    "20_unsigned.txt": {
+      "project_name": {
+        "value": "Stonebridge Community Pool",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "SCP-1107",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "PCO-31",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-05-27",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Furnish an ADA lift at the lap pool.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 11385.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 4,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "pending",
+        "confidence": 0.5
+      },
+      "needs_review": true,
+      "issues": [
+        "low confidence in approval_status"
+      ]
+    },
+    "h1_letter.txt": {
+      "project_name": {
+        "value": "Edgemere Wastewater Upgrade",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "EWU-2024-03",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "18",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-08-14",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Paul Drummond",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Replace the ductile iron header with stainless steel.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 21400.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 21,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "pending",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "h2_rejected.txt": {
+      "project_name": {
+        "value": "Hawthorne Plaza Tenant Fit-Out",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "HP-TI-9",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "44",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-02-06",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Keisha Monroe",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Provide walnut veneer panels in lieu of painted gypsum at reception.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 38900.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 7,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "rejected",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "h3_net.txt": {
+      "project_name": {
+        "value": "Larkspur Middle School",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "LMS-2201",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "10",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-09-30",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Architect",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Add operable partition in room 114, delete casework in room 116, and relocate fire extinguisher cabinets.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 16530.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 0,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "h4_time_mismatch.txt": {
+      "project_name": {
+        "value": "Sable Creek Bridge Deck",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "SCB-61",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "2",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-04-15",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Inspector Hollis Grant",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Additional deck patching discovered after milling.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 73900.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 12,
+        "confidence": 0.5
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": true,
+      "issues": [
+        "completion dates do not match the schedule impact"
+      ]
+    },
+    "h5_sparse.txt": {
+      "project_name": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "6",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Repair storm drain damaged during excavation at Lot C.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 4415.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "needs_review": true,
+      "issues": [
+        "project_name is missing"
+      ]
+    },
+    "h6_sms.txt": {
+      "project_name": {
+        "value": "Dunmore Mall lot",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": null,
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "5",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-09-12",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Ruben",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Redo the striping in thermoplastic.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 6200.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 0,
+        "confidence": 0.5
+      },
+      "approval_status": {
+        "value": "pending",
+        "confidence": 0.5
+      },
+      "needs_review": true,
+      "issues": [
+        "low confidence in schedule_impact_days",
+        "low confidence in approval_status"
+      ]
+    },
+    "h7_unit_price.txt": {
+      "project_name": {
+        "value": "Tidewater Pier Rehabilitation",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "TPR/2023/15",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "30",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-10-02",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Marine Consultant, Dr. Ines Valdez",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Reduce quantity of fender piles from 48 to 42.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": -23400.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": -4,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "h8_garbled.txt": {
+      "project_name": {
+        "value": "Mapleton Ice Arena",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "MIA-0077-R",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "15",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-07-08",
+        "confidence": 0.5
+      },
+      "requested_by": {
+        "value": "Bettina Cole",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "lnstall 2 ea. dehumidifier unlts at rink leve1, incl. e1ectrical",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 88140.0,
+        "confidence": 0.5
+      },
+      "schedule_impact_days": {
+        "value": 9,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "pending",
+        "confidence": 0.5
+      },
+      "needs_review": true,
+      "issues": [
+        "low confidence in date",
+        "low confidence in amount",
+        "low confidence in approval_status"
+      ]
+    },
+    "21_text_layer.pdf": {
+      "project_name": {
+        "value": "Harbor View Medical Office Building",
+        "confidence": 0.97
+      },
+      "contract_number": {
+        "value": "HV-2024-118",
+        "confidence": 0.97
+      },
+      "change_order_number": {
+        "value": "7",
+        "confidence": 0.97
+      },
+      "date": {
+        "value": "2025-03-14",
+        "confidence": 0.97
+      },
+      "requested_by": {
+        "value": "Dana Whitfield, Project Manager",
+        "confidence": 0.97
+      },
+      "description": {
+        "value": "Add two fire-rated doors at the second floor stair lobby, including frames and hardware.",
+        "confidence": 0.97
+      },
+      "amount": {
+        "value": 18450.0,
+        "confidence": 0.97
+      },
+      "schedule_impact_days": {
+        "value": 5,
+        "confidence": 0.97
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.97
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "22_scan.pdf": {
+      "project_name": {
+        "value": "Elm Street Parking Garage",
+        "confidence": 0.9
+      },
+      "contract_number": {
+        "value": "22-0457",
+        "confidence": 0.9
+      },
+      "change_order_number": {
+        "value": "03",
+        "confidence": 0.9
+      },
+      "date": {
+        "value": "2024-11-22",
+        "confidence": 0.9
+      },
+      "requested_by": {
+        "value": "Owner (City of Fairmont)",
+        "confidence": 0.9
+      },
+      "description": {
+        "value": "Delete decorative metal screen at north elevation. Contractor to credit the owner for material not yet purchased.",
+        "confidence": 0.9
+      },
+      "amount": {
+        "value": -32175.0,
+        "confidence": 0.9
+      },
+      "schedule_impact_days": {
+        "value": 0,
+        "confidence": 0.9
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.9
+      },
+      "needs_review": false,
+      "issues": []
+    },
+    "23_scan_table.pdf": {
+      "project_name": {
+        "value": "Northgate Apartments Phase II",
+        "confidence": 0.9
+      },
+      "contract_number": {
+        "value": "NC2-C-0092",
+        "confidence": 0.67
+      },
+      "change_order_number": {
+        "value": "CO-014",
+        "confidence": 0.67
+      },
+      "date": {
+        "value": "2025-08-05",
+        "confidence": 0.67
+      },
+      "requested_by": {
+        "value": "Architect - Bell & Moreno",
+        "confidence": 0.9
+      },
+      "description": {
+        "value": "Replace vinyl plank flooring with porcelain tile in all ground floor corridors",
+        "confidence": 0.9
+      },
+      "amount": {
+        "value": 18518.5,
+        "confidence": 0.9
+      },
+      "schedule_impact_days": {
+        "value": 10,
+        "confidence": 0.9
+      },
+      "approval_status": {
+        "value": "approved",
+        "confidence": 0.9
+      },
+      "needs_review": true,
+      "issues": [
+        "low confidence in contract_number",
+        "low confidence in change_order_number",
+        "low confidence in date"
+      ]
+    }
+  }
+}

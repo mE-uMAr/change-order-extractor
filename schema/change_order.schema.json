@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AmountField": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Increase is positive, decrease is negative",
+          "title": "Value"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "confidence"
+      ],
+      "title": "AmountField",
+      "type": "object"
+    },
+    "ApprovalStatus": {
+      "enum": [
+        "approved",
+        "pending",
+        "rejected",
+        "void"
+      ],
+      "title": "ApprovalStatus",
+      "type": "string"
+    },
+    "DateField": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "confidence"
+      ],
+      "title": "DateField",
+      "type": "object"
+    },
+    "DaysField": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Days added are positive, days removed are negative",
+          "title": "Value"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "confidence"
+      ],
+      "title": "DaysField",
+      "type": "object"
+    },
+    "StatusField": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ApprovalStatus"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "confidence"
+      ],
+      "title": "StatusField",
+      "type": "object"
+    },
+    "TextField": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Value"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "confidence"
+      ],
+      "title": "TextField",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "project_name": {
+      "$ref": "#/$defs/TextField"
+    },
+    "contract_number": {
+      "$ref": "#/$defs/TextField"
+    },
+    "change_order_number": {
+      "$ref": "#/$defs/TextField"
+    },
+    "date": {
+      "$ref": "#/$defs/DateField"
+    },
+    "requested_by": {
+      "$ref": "#/$defs/TextField"
+    },
+    "description": {
+      "$ref": "#/$defs/TextField"
+    },
+    "amount": {
+      "$ref": "#/$defs/AmountField"
+    },
+    "schedule_impact_days": {
+      "$ref": "#/$defs/DaysField"
+    },
+    "approval_status": {
+      "$ref": "#/$defs/StatusField"
+    },
+    "needs_review": {
+      "title": "Needs Review",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "project_name",
+    "contract_number",
+    "change_order_number",
+    "date",
+    "requested_by",
+    "description",
+    "amount",
+    "schedule_impact_days",
+    "approval_status",
+    "needs_review"
+  ],
+  "title": "ChangeOrder",
+  "type": "object"
+}

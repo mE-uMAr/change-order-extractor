@@ -1,0 +1,18 @@
+CHANGE ORDER  CO-014                         DATE 08/05/2025
+PROJECT   Northgate Apartments Phase II
+CONTRACT  NG2-C-0091
+REQUESTED BY   Architect - Bell & Moreno
+
+Replace vinyl plank flooring with porcelain tile in all ground floor corridors
+
+ITEM                          QTY      UNIT        TOTAL
+Porcelain tile              1,850 sf   11.20    20,720.00
+Remove vinyl plank          1,850 sf    1.40     2,590.00
+Credit vinyl plank material                     (6,475.00)
+Subtotal                                        16,835.00
+Overhead and profit 10%                          1,683.50
+TOTAL THIS CHANGE ORDER                        $18,518.50
+
+Original completion 10/31/2025     Revised completion 11/10/2025
+Days added: 10
+[x] Approved   [ ] Rejected   [ ] Pending

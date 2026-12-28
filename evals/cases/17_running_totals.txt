@@ -1,0 +1,14 @@
+CHANGE ORDER SUMMARY SHEET
+Project: Falcon Heights Data Center        Contract No: FH-DC-1
+Change Order No: 23                        Date: 2025-08-19
+Requested by: Owner's Rep, T. Yamada
+
+Original contract sum                     $18,500,000.00
+Net change by previous change orders         $612,480.00
+Contract sum prior to this change order   $19,112,480.00
+Contract sum will be DECREASED by            $73,250.00
+New contract sum                          $19,039,230.00
+
+Remove redundant chilled water loop to electrical room 2.
+Contract time will be decreased by 3 days.
+Signed and approved, T. Yamada, 2025-08-22
