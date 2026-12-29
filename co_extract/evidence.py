@@ -18,7 +18,7 @@ NUMBER_WORDS = {
 
 STATUS_WORDS = {
     "approved": r"(?<!not )(?<!not yet )\b(approved|accepted|executed|authorized|signed|ok|okay)\b|/s/|\[x\]",
-    "pending": r"\b(pending|awaiting|waiting|draft|submitted|under review|proposed|not (yet )?approved)\b",
+    "pending": r"\b(pending|awaiting|waiting|draft|submitted|under review|proposed|not valid until|not (yet )?approved)\b",
     "rejected": r"\b(rejected|denied|declined|disapproved|not approved)\b",
     "void": r"\b(void|voided|cancell?ed|withdrawn|superseded)\b",
 }
@@ -104,6 +104,7 @@ def days_in(text: str) -> set[int]:
 
 def dates_in(text: str) -> set[date]:
     found = set()
+    text = re.sub(r"(?<=[\d/.-])[ \t]+(?=[/.-])|(?<=[/.-])[ \t]+(?=\d)", "", text)
     for y, m, d in re.findall(r"\b(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})\b", text):
         found.add(make_date(y, m, d))
     for a, b, y in re.findall(r"\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{4}|\d{2})\b", text):

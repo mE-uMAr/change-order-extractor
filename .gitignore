@@ -3,4 +3,5 @@
 !.env.example
 .venv/
 __pycache__/
+samples/
 .pytest_cache/

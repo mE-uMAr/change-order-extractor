@@ -1,41 +1,44 @@
 {
   "model": "gemini-2.5-flash",
   "tuning": {
-    "accuracy": 0.976,
+    "accuracy": 0.99,
     "accuracy_by_field": {
-      "project_name": 0.957,
-      "contract_number": 0.957,
+      "project_name": 1.0,
+      "contract_number": 1.0,
       "change_order_number": 1.0,
       "date": 0.957,
       "requested_by": 1.0,
       "description": 1.0,
       "amount": 1.0,
       "schedule_impact_days": 1.0,
-      "approval_status": 0.913
+      "approval_status": 0.957
     },
     "reliability": [
       {
         "bucket": "0.0-0.5",
-        "fields": 4,
-        "mean_confidence": 0.4,
-        "accuracy": 0.75
+        "fields": 3,
+        "mean_confidence": 0.357,
+        "accuracy": 1.0
       },
       {
         "bucket": "0.5-0.7",
         "fields": 8,
-        "mean_confidence": 0.564,
-        "accuracy": 0.625
+        "mean_confidence": 0.585,
+        "accuracy": 0.875
       },
       {
         "bucket": "0.9-1.0",
-        "fields": 195,
-        "mean_confidence": 0.965,
+        "fields": 196,
+        "mean_confidence": 0.964,
         "accuracy": 0.995
       }
     ],
-    "calibration_error": 0.037,
+    "calibration_error": 0.05,
     "missed_reviews": [],
-    "unneeded_reviews": [],
+    "unneeded_reviews": [
+      "03_email.txt",
+      "23_scan_table.pdf"
+    ],
     "wrong_fields": [
       {
         "case": "04_missing.txt",
@@ -52,35 +55,11 @@
         "expected": "2025-03-05",
         "confidence": 0.5,
         "correct": false
-      },
-      {
-        "case": "16_not_co.txt",
-        "field": "project_name",
-        "value": null,
-        "expected": "Mill Street Lofts",
-        "confidence": 0.4,
-        "correct": false
-      },
-      {
-        "case": "20_unsigned.txt",
-        "field": "approval_status",
-        "value": "pending",
-        "expected": null,
-        "confidence": 0.5,
-        "correct": false
-      },
-      {
-        "case": "23_scan_table.pdf",
-        "field": "contract_number",
-        "value": "NC2-C-0092",
-        "expected": "NG2-C-0091",
-        "confidence": 0.67,
-        "correct": false
       }
     ]
   },
   "holdout": {
-    "accuracy": 0.986,
+    "accuracy": 0.972,
     "accuracy_by_field": {
       "project_name": 0.875,
       "contract_number": 1.0,
@@ -90,12 +69,18 @@
       "description": 1.0,
       "amount": 1.0,
       "schedule_impact_days": 1.0,
-      "approval_status": 1.0
+      "approval_status": 0.875
     },
     "reliability": [
       {
+        "bucket": "0.0-0.5",
+        "fields": 1,
+        "mean_confidence": 0.2,
+        "accuracy": 0.0
+      },
+      {
         "bucket": "0.5-0.7",
-        "fields": 6,
+        "fields": 5,
         "mean_confidence": 0.5,
         "accuracy": 1.0
       },
@@ -106,12 +91,20 @@
         "accuracy": 0.985
       }
     ],
-    "calibration_error": 0.055,
+    "calibration_error": 0.051,
     "missed_reviews": [],
     "unneeded_reviews": [
       "h8_garbled.txt"
     ],
     "wrong_fields": [
+      {
+        "case": "h5_sparse.txt",
+        "field": "approval_status",
+        "value": "pending",
+        "expected": null,
+        "confidence": 0.2,
+        "correct": false
+      },
       {
         "case": "h6_sms.txt",
         "field": "project_name",
@@ -222,7 +215,7 @@
       },
       "requested_by": {
         "value": "Luis Arroyo",
-        "confidence": 0.97
+        "confidence": 0.67
       },
       "description": {
         "value": "Upsize the RTU-3 curb and reroute the gas line around it.",
@@ -240,8 +233,10 @@
         "value": "pending",
         "confidence": 0.97
       },
-      "needs_review": false,
-      "issues": []
+      "needs_review": true,
+      "issues": [
+        "low confidence in requested_by"
+      ]
     },
     "04_missing.txt": {
       "project_name": {
@@ -307,7 +302,7 @@
         "confidence": 0.97
       },
       "description": {
-        "value": "Replace vinyl plank flooring with porcelain tile in all ground floor corridors",
+        "value": "Replace vinyl plank flooring with porcelain tile in all ground floor corridors.",
         "confidence": 0.97
       },
       "amount": {
@@ -389,7 +384,7 @@
         "confidence": 0.97
       },
       "description": {
-        "value": "Rock excavation at station 14+50 to 15+20, add $46,200.00 to the contract. Extend time by 6 days.",
+        "value": "Rock excavation at station 14+50 to 15+20, add $46,200.00 to the contract.",
         "confidence": 0.97
       },
       "amount": {
@@ -735,8 +730,8 @@
     },
     "16_not_co.txt": {
       "project_name": {
-        "value": null,
-        "confidence": 0.4
+        "value": "Mill Street Lofts",
+        "confidence": 0.67
       },
       "contract_number": {
         "value": null,
@@ -748,7 +743,7 @@
       },
       "date": {
         "value": null,
-        "confidence": 0.4
+        "confidence": 0.27
       },
       "requested_by": {
         "value": null,
@@ -773,7 +768,6 @@
       "needs_review": true,
       "issues": [
         "document does not look like a change order",
-        "project_name is missing",
         "change_order_number is missing",
         "amount is missing",
         "no change to price, schedule or scope was found",
@@ -940,12 +934,10 @@
       },
       "approval_status": {
         "value": "pending",
-        "confidence": 0.5
+        "confidence": 0.97
       },
-      "needs_review": true,
-      "issues": [
-        "low confidence in approval_status"
-      ]
+      "needs_review": false,
+      "issues": []
     },
     "h1_letter.txt": {
       "project_name": {
@@ -1143,12 +1135,13 @@
         "confidence": 0.97
       },
       "approval_status": {
-        "value": null,
-        "confidence": 0.97
+        "value": "pending",
+        "confidence": 0.2
       },
       "needs_review": true,
       "issues": [
-        "project_name is missing"
+        "project_name is missing",
+        "low confidence in approval_status"
       ]
     },
     "h6_sms.txt": {
@@ -1169,7 +1162,7 @@
         "confidence": 0.97
       },
       "requested_by": {
-        "value": "Ruben",
+        "value": "Ruben from Kessler Paving",
         "confidence": 0.97
       },
       "description": {
@@ -1249,7 +1242,7 @@
       },
       "date": {
         "value": "2025-07-08",
-        "confidence": 0.5
+        "confidence": 0.97
       },
       "requested_by": {
         "value": "Bettina Cole",
@@ -1273,7 +1266,6 @@
       },
       "needs_review": true,
       "issues": [
-        "low confidence in date",
         "low confidence in amount",
         "low confidence in approval_status"
       ]
@@ -1364,7 +1356,7 @@
         "confidence": 0.9
       },
       "contract_number": {
-        "value": "NC2-C-0092",
+        "value": "NG2-C-0091",
         "confidence": 0.67
       },
       "change_order_number": {
@@ -1373,7 +1365,7 @@
       },
       "date": {
         "value": "2025-08-05",
-        "confidence": 0.67
+        "confidence": 0.9
       },
       "requested_by": {
         "value": "Architect - Bell & Moreno",
@@ -1398,8 +1390,7 @@
       "needs_review": true,
       "issues": [
         "low confidence in contract_number",
-        "low confidence in change_order_number",
-        "low confidence in date"
+        "low confidence in change_order_number"
       ]
     }
   }

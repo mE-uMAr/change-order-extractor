@@ -9,8 +9,11 @@ Needs Python 3.11+ and GNU make.
 
 ```
 cp .env.example .env    # then fill in LLM_API_KEY
-make extract FILE=samples/example.pdf
+make extract FILE=samples/CO-01.pdf
 ```
+
+The six sample PDFs are not in the repo because they contain names and email addresses. Put them in
+`samples/` to reproduce `outputs/`.
 
 `LLM_API_KEY` and `LLM_BASE_URL` can also be plain environment variables, and they win over `.env`.
 Any OpenAI-compatible endpoint works, as long as the model accepts images. `LLM_MODEL` picks the

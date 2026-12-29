@@ -31,6 +31,8 @@ def check(values: dict, quotes: dict, reading: Reading, doc: Document, today: da
         *check_schedule(values, quotes, reading),
         *check_identity(values),
         *check_date_order(values, quotes, doc),
+        *check_contract_date(values, reading),
+        *check_signatures(values, reading),
     ]
 
 
@@ -114,3 +116,13 @@ def check_date_order(values, quotes, doc):
         return
     if any(int(first) > 12 for first, _ in re.findall(numeric, doc.text)):
         yield Issue("date is ambiguous, other dates here are day first", ("date",))
+
+
+def check_contract_date(values, reading):
+    if values["date"] and reading.contract_date and values["date"] < reading.contract_date:
+        yield Issue("change order is dated before the contract", ("date",))
+
+
+def check_signatures(values, reading):
+    if values["approval_status"] == "approved" and reading.signature_missing:
+        yield Issue("marked approved but a required signature is blank", ("approval_status",))

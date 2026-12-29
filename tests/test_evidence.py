@@ -19,8 +19,10 @@ from .helpers import TEXT
         ("date", date(2025, 3, 14), "March 14th, 2025"),
         ("date", date(2025, 3, 14), "14 Mar 2025"),
         ("date", date(2025, 3, 14), "3/14/25"),
+        ("date", date(2025, 3, 14), "3 / 14/ 2025"),
         ("approval_status", "approved", "/s/ R. Okafor"),
         ("approval_status", "pending", "not yet approved"),
+        ("approval_status", "pending", "NOT VALID UNTIL SIGNED BY THE OWNER"),
         ("change_order_number", "CO-014", "CHANGE ORDER CO 014"),
     ],
 )

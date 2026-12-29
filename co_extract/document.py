@@ -5,6 +5,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import pdfplumber
+import pypdfium2
+import pypdfium2.raw as pdfium
 
 MAX_PAGES = 15
 MIN_PAGE_CHARS = 40
@@ -48,7 +50,7 @@ def decode(data: bytes) -> str:
 
 def from_pdf(data: bytes) -> Document:
     texts, images, scanned = [], [], []
-    with pdfplumber.open(io.BytesIO(data)) as pdf:
+    with pdfplumber.open(io.BytesIO(flatten(data))) as pdf:
         for index, page in enumerate(pdf.pages[:MAX_PAGES]):
             text = (page.extract_text(layout=True) or "").strip()
             if len("".join(text.split())) < MIN_PAGE_CHARS:
@@ -57,6 +59,16 @@ def from_pdf(data: bytes) -> Document:
             images.append(render(page))
         truncated = len(pdf.pages) > MAX_PAGES
     return Document("\n\n".join(texts), images, scanned, truncated)
+
+
+def flatten(data: bytes) -> bytes:
+    # typed-in form values are often annotations, which text extraction skips
+    pdf = pypdfium2.PdfDocument(data)
+    for page in pdf:
+        pdfium.FPDFPage_Flatten(page.raw, pdfium.FLAT_PRINT)
+    buffer = io.BytesIO()
+    pdf.save(buffer)
+    return buffer.getvalue()
 
 
 def render(page) -> str:

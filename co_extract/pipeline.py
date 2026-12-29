@@ -12,6 +12,13 @@ REVIEW_BELOW = 0.7
 CEILING = 0.97
 SCANNED_CEILING = 0.9
 DISPUTED_CEILING = 0.5
+FIGURES = (
+    "contract_amount_before",
+    "contract_amount_after",
+    "completion_before",
+    "completion_after",
+    "contract_date",
+)
 
 
 def extract(doc: Document, client: Client) -> tuple[ChangeOrder, list[Issue]]:
@@ -41,7 +48,7 @@ def combine(
     quotes = {field: candidate.quote for field, (candidate, _, _) in picks.items()}
 
     best = closest(readings, values)
-    issues = check(values, quotes, readings[best], replace(doc, text=texts[best]))
+    issues = check(values, quotes, fill_figures(readings, best), replace(doc, text=texts[best]))
     issues += [Issue(f"document contradicts itself on {f}", (f,)) for f in disputed(readings)]
     suspect = {field for issue in issues for field in issue.fields}
 
@@ -83,6 +90,16 @@ def closest(readings: list[Reading], values: dict) -> int:
         return sum(same(f, getattr(readings[index], f).value, values[f]) for f in FIELDS)
 
     return max(range(len(readings)), key=matches)
+
+
+def fill_figures(readings: list[Reading], best: int) -> Reading:
+    # a read sometimes skips a figure, and then the rule that needs it would never run
+    chosen = readings[best]
+    found = {}
+    for name in FIGURES:
+        stated = [getattr(r, name) for r in [chosen, *readings] if getattr(r, name) is not None]
+        found[name] = stated[0] if stated else None
+    return chosen.model_copy(update=found)
 
 
 def disputed(readings: list[Reading]) -> list[str]:

@@ -106,6 +106,8 @@ class Reading(BaseModel):
     contract_amount_after: float | None = None
     completion_before: date | None = None
     completion_after: date | None = None
+    contract_date: date | None = None
+    signature_missing: bool = False
     line_items: list[float] = []
     conflicts: list[str] = []
     change_order_count: int = 1

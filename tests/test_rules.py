@@ -41,6 +41,8 @@ def test_consistent_order_passes():
         ({"amount": (None, None)}, "amount is missing"),
         ({"contract_number": ("7", "x")}, "identical"),
         ({"date": (None, None)}, "has no date"),
+        ({"contract_date": "2025-11-06"}, "before the contract"),
+        ({"signature_missing": True}, "signature is blank"),
         ({"change_order_count": 2}, "more than one"),
         ({"change_order_count": 0}, "not look like"),
     ],

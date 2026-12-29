@@ -41,6 +41,12 @@ def test_missing_field_stays_null():
     assert not result.needs_review
 
 
+def test_figure_skipped_by_one_read_still_reaches_the_rules():
+    figures = {"contract_amount_before": 100_000, "contract_amount_after": 200_000}
+    result, _ = combine([reading(), reading(**figures), reading()], Document(TEXT))
+    assert result.amount.confidence == 0.5
+
+
 def test_contradiction_caps_confidence():
     result, _ = combine([reading(conflicts=["amount"])] * 3, Document(TEXT))
     assert result.amount.confidence == 0.5

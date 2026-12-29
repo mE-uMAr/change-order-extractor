@@ -1,0 +1,39 @@
+{
+  "project_name": {
+    "value": "Active Adult Center",
+    "confidence": 0.97
+  },
+  "contract_number": {
+    "value": "24-102",
+    "confidence": 0.97
+  },
+  "change_order_number": {
+    "value": "SIX",
+    "confidence": 0.97
+  },
+  "date": {
+    "value": "2024-09-27",
+    "confidence": 0.97
+  },
+  "requested_by": {
+    "value": null,
+    "confidence": 0.97
+  },
+  "description": {
+    "value": "Materials and labor to provide PR-05 Parking area changes.",
+    "confidence": 0.97
+  },
+  "amount": {
+    "value": 77583.0,
+    "confidence": 0.97
+  },
+  "schedule_impact_days": {
+    "value": 0,
+    "confidence": 0.5
+  },
+  "approval_status": {
+    "value": "pending",
+    "confidence": 0.97
+  },
+  "needs_review": true
+}

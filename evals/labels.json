@@ -255,7 +255,7 @@
     "description": ["lift"],
     "amount": 11385,
     "schedule_impact_days": 4,
-    "approval_status": null,
+    "approval_status": "pending",
     "must_review": false,
     "split": "tuning"
   },
